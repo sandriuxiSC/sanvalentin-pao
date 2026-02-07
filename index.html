@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pao 💖 Mi San Valentín</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 380px;
+      animation: aparecer 2s ease;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+    .heart {
+      font-size: 45px;
+      animation: latido 1.2s infinite;
+    }
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+    img {
+      width: 100%;
+      border-radius: 20px;
+      margin: 15px 0;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes {
+      background-color: #e63946;
+      color: white;
+    }
+    #no {
+      background-color: #adb5bd;
+      position: relative;
+    }
+    #message {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #e63946;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart">💖</div>
+    <h1>Pao</h1>
+
+    <p>
+      Si tuviera que elegir<br>
+      mil veces a alguien en esta vida…<br>
+      mil veces volvería a elegirte a ti.
+    </p>
+
+    <img id="photo" src="nosotras.jpg" alt="Nosotras">
+
+    <p>
+      Cada mirada tuya es un beso a mi alma,<br>
+      y cada abrazo tuyo mi hogar favorito.
+    </p>
+
+    <p><strong>¿Aceptarias ser mi San Valentín,<br>
+    hoy y todos los años que nos esperan? 💌</strong></p>
+
+    <button id="yes">Obvio que si chiquita 💕</button>
+    <button id="no">Nop, la otra te gano. 😅</button>
+
+    <p id="message"></p>
+
+    <!-- Música -->
+    <audio id="music" autoplay loop>
+      <source src="https://docs.google.com/uc?export=download&id=1qf1K6lJY6fQX9qzv8l0y0sR4p7mZK6kL" type="audio/mp3">
+    </audio>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const photo = document.getElementById("photo");
+
+    // Mostrar la foto cuando inicia la música
+    window.onload = () => {
+      setTimeout(() => {
+        photo.style.opacity = 1;
+      }, 1500);
+    };
+
+    noButton.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noButton.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesButton.addEventListener("click", () => {
+      message.innerHTML = `
+        💘 Nunca dude que dirias que sí 💘<br>
+        Pao, amarte es lo más bonito<br>
+        que me ha pasado en la vida.<br>
+        Este San Valentín…<br>
+        y todos los que vengan, son contigo 🥰
+      `;
+    });
+  </script>
+
+</body>
+</html>
